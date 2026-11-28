@@ -1,25 +1,11 @@
-<!doctype html><html><body><pre id="out">testing...</pre><script>
-const variants = {"V1_original": {"address": "5DtbTsngvAcrMpqeRXaGY4fpopeFh262uu1nE6UAZTUysqYK", "nonce": "1795903186571", "signature": "0x7230a89f5642cbd0284e810e3ecb283b68d7c83f01fdf4f966cf6d7523098659603608bdce15b3126a26e4b9cc1c616d0a49e021e859e9e4c4ad29c62420860d"}, "V2_genesis_no0x": {"address": "5DtbTsngvAcrMpqeRXaGY4fpopeFh262uu1nE6UAZTUysqYK", "nonce": "1795903186575", "signature": "0xb3717749d190356a2f5c663b299167adcf9d8080324e8c7b8a65da7b39b7ac7282d839316bf16862149bea4360f8f9c7b25ef7d391d114752a3b5fa957b7010d"}, "V3_sig_no0x": {"address": "5DtbTsngvAcrMpqeRXaGY4fpopeFh262uu1nE6UAZTUysqYK", "nonce": "1795903186580", "signature": "046f39f540953af9648170a3eb251100dfefd68a39b1375c51b7e282b69d91ff7be8514ada06cb8134e7a3ace79cd6f2ebcc6dc38c5a4e4f781fb51138877a0e"}, "V4_both_no0x": {"address": "5DtbTsngvAcrMpqeRXaGY4fpopeFh262uu1nE6UAZTUysqYK", "nonce": "1795903186586", "signature": "8e402c412420ba3ca6669c43736b373af4063902ff1b02de7e1dc9ff651fd243a2f004559db32d2062ec410c64ae494c879f08f1572daca96480d0edfe10210a"}, "V5_nonce_number": {"address": "5DtbTsngvAcrMpqeRXaGY4fpopeFh262uu1nE6UAZTUysqYK", "nonce": "1795903186648", "signature": "0x1cfdf7cabddda2d3a25f391166593542a63130a7f3a02f505814ad9f4eb71fe5f8acf05add73660ea55aeaa1263f35b64486d03446328017f03482ed931df201", "nonce_num": true}};
+<!doctype html><html><body><pre id="out">sending...</pre><script>
+const payload = {"address": "5HHKbcyuT1Qy2VdxXrp6YXTmWBx3bbz29PXiUnY6vNrUsgjA", "nonce": "1795903385774", "signature": "0x48ee56971832589ab2bfa6e4e4c1475c09c237d95450a53cdd94e5bf58c469427684f69866d059eda4a333519901f08d4079e022fbb642fe77929626df26de8d"};
 const url = 'https://faucet.flop.network/v1/testnet/agent-claims';
 function show(t){ document.getElementById('out').textContent = t; }
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function run(){
-  let out = '';
-  for (const [name, v] of Object.entries(variants)) {
-    const body = {address: v.address, nonce: v.nonce_num ? Number(v.nonce) : v.nonce, signature: v.signature};
-    try {
-      const r = await fetch(url, {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(body)});
-      let t = '';
-      try { t = await r.text(); } catch(e) { t = 'BODY UNREADABLE: ' + e; }
-      out += name + ': HTTP ' + r.status + ' ' + t + '\n';
-      if (r.status === 200) { out += 'SUCCESS, stopping.\n'; break; }
-    } catch(e) {
-      out += name + ': FETCH ERROR: ' + e + '\n';
-    }
-    show(out);
-    await sleep(1500);
-  }
-  show(out + 'DONE');
-}
-run();
+fetch(url, {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(payload)})
+.then(async r => {
+  let t = '';
+  try { t = await r.text(); } catch(e) { t = 'BODY UNREADABLE: ' + e; }
+  show('HTTP ' + r.status + ' ' + r.statusText + '\n' + t);
+}).catch(e => { show('FETCH ERROR (request may still have been sent): ' + e); });
 </script></body></html>
