@@ -1,0 +1,16 @@
+<!doctype html><html><body><pre id="out">sending...</pre><script>
+const payload = {"address": "5DtbTsngvAcrMpqeRXaGY4fpopeFh262uu1nE6UAZTUysqYK", "nonce": "1795902896082", "signature": "0x893053532447f96f98b630566ac85d5b30511d64cc2f0f187a7e3c62b4e7c8beba4beb5541a3cf5440e9ad06af25cca9e29d60451dc15704894386bac0f3ac0f"};
+const url = 'https://faucet.flop.network/v1/testnet/agent-claims';
+function show(t){ document.getElementById('out').textContent = t; }
+async function attempt(ct){
+  const r = await fetch(url, {method:'POST', headers:{'Content-Type':ct}, body: JSON.stringify(payload)});
+  let t = '';
+  try { t = await r.text(); } catch(e) { t = 'BODY UNREADABLE: ' + e; }
+  return 'HTTP ' + r.status + ' ' + r.statusText + ' [' + ct + ']\n' + t;
+}
+attempt('application/json').then(show).catch(e1 => {
+  attempt('text/plain').then(r => show('JSON attempt failed: ' + e1 + '\n--- fallback ---\n' + r)).catch(e2 => {
+    show('BOTH ATTEMPTS FAILED (request may still have been sent): ' + e1 + ' | ' + e2);
+  });
+});
+</script></body></html>
